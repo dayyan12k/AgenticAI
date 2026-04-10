@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Productivity Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>AI-Powered Productivity Assistant</h1>
+
+        <!-- ── Main Tabs ── -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="ask">Ask</button>
+            <button class="tab-btn" data-tab="ingest">Add Document</button>
+            <!-- ✅ FIX: moved inside tabs -->
+            <button class="tab-btn" data-tab="meeting">Schedule Meeting</button>
+            <button class="tab-btn" data-tab="email">Send Email</button>
+        </div>
+
+        <!-- ── Ask Tab ── -->
+        <div class="tab-content" id="tab-ask">
+            <textarea id="query" placeholder="Ask me anything..."></textarea>
+            <button onclick="askAssistant()">Submit</button>
+            <div id="response"></div>
+        </div>
+
+        <!-- ── Schedule Meeting Tab (NEW) ── -->
+        <div class="tab-content hidden" id="tab-meeting">
+            <textarea id="meeting-query"
+                placeholder="e.g. Schedule meeting with Rahul tomorrow at 3 PM"></textarea>
+            <button onclick="scheduleMeeting()">Schedule</button>
+            <div id="meeting-response"></div>
+        </div>
+
+        <!-- ── Send Email Tab (NEW) ── -->
+        <div class="tab-content hidden" id="tab-email">
+            <input type="email" id="email-to" placeholder="Receiver's Email (e.g. text@example.com)" style="width: 100%; margin-bottom: 10px; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" />
+            <input type="text" id="email-subject" placeholder="Subject" style="width: 100%; margin-bottom: 10px; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" />
+            <textarea id="email-body" placeholder="Email body..." style="width: 100%; height: 100px; margin-bottom: 10px; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+            <label class="file-drop" id="email-drop-zone" style="margin-bottom: 10px; display: block; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; border-style: dashed; cursor: pointer; text-align: center;">
+                <span id="email-drop-label">Click to select an attachment (optional)</span>
+                <input type="file" id="email-attachment" onchange="onEmailFileChosen(this)" style="display:none;" />
+            </label>
+            <button onclick="sendEmail()">Send Email</button>
+            <div id="email-status" class="status-msg"></div>
+        </div>
+
+        <!-- ── Add Document Tab ── -->
+        <div class="tab-content hidden" id="tab-ingest">
+
+            <!-- Sub-tabs -->
+            <div class="subtabs">
+                <button class="subtab-btn active" data-subtab="text">Text / Notes</button>
+                <button class="subtab-btn" data-subtab="pdf">PDF Upload</button>
+            </div>
+
+            <!-- Text / Notes sub-tab -->
+            <div class="subtab-content" id="subtab-text">
+                <input type="text" id="text-source"
+                    placeholder="Label (e.g. lecture_notes, meeting_notes) — optional" />
+                <textarea id="ingest-text" placeholder="Paste your notes or any text here..."></textarea>
+                <button onclick="ingestText()">Add Text</button>
+                <div id="text-status" class="status-msg"></div>
+            </div>
+
+            <!-- PDF Upload sub-tab -->
+            <div class="subtab-content hidden" id="subtab-pdf">
+                <label class="file-drop" id="drop-zone">
+                    <span id="drop-label">Click to select a PDF, or drag &amp; drop it here</span>
+                    <input type="file" id="pdf-file" accept=".pdf" onchange="onFileChosen(this)" />
+                </label>
+                <button onclick="ingestPDF()">Upload PDF</button>
+                <div id="pdf-status" class="status-msg"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+
+</html>

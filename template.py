@@ -15,6 +15,7 @@ list_of_files = [
     "backend/model.py",
     "static/app.js",
     "static/style.css",
+    ".env",
     "app.py",
     "requirements.txt",
     "templates/index.html"
